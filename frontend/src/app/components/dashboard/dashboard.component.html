@@ -1,0 +1,31 @@
+<app-layout>
+  <div *ngIf="currentUser" class="user-profile">
+    <div class="profile-header">
+      <h2>Your Profile</h2>
+      <div class="profile-avatar">
+        {{ currentUser.name?.charAt(0)?.toUpperCase() }}
+      </div>
+    </div>
+    
+    <div class="profile-info">
+      <div class="info-item">
+        <label>ID:</label>
+        <span>{{ currentUser.id }}</span>
+      </div>
+      <div class="info-item">
+        <label>Name:</label>
+        <span>{{ currentUser.name }}</span>
+      </div>
+      <div class="info-item">
+        <label>Email:</label>
+        <span>{{ currentUser.email }}</span>
+      </div>
+      <div class="info-item">
+        <label>Role:</label>
+        <span class="role-badge" [ngClass]="currentUser.role.toLowerCase()">
+          {{ currentUser.role }}
+        </span>
+      </div>
+    </div>
+  </div>
+</app-layout>

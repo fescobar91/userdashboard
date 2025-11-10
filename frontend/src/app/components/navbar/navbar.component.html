@@ -1,0 +1,49 @@
+<nav class="navbar" *ngIf="isAuthenticated">
+  <div class="navbar-container">
+    <!-- Logo/Brand -->
+    <div class="navbar-brand">
+      <a routerLink="/dashboard" class="brand-link">
+        <span class="brand-text">User Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="navbar-nav">
+      <a 
+        routerLink="/dashboard" 
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <i class="icon-dashboard"></i>
+        Dashboard
+      </a>
+
+      <a 
+        *ngIf="isAdmin()"
+        routerLink="/users" 
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <i class="icon-users"></i>
+        User Management
+      </a>
+    </div>
+
+    <!-- User Menu -->
+    <div class="navbar-user">
+      <div class="user-info" *ngIf="currentUser$ | async as user">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="user-role">{{ user.role }}</span>
+      </div>
+      
+      <button 
+        (click)="logout()" 
+        class="logout-btn"
+        title="Cerrar Sesión"
+      >
+        <i class="icon-logout"></i>
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>

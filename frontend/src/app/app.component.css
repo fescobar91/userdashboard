@@ -1,0 +1,17 @@
+.main-content {
+  min-height: calc(100vh - 60px); /* 60px es la altura de la navbar */
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+/* Reset básico para la aplicación */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}

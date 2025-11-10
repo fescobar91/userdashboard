@@ -1,0 +1,25 @@
+# Root gitignore for User Dashboard project
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Database data
+*.db
+*.sqlite
+
+# Docker volumes
+docker-data/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

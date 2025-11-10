@@ -1,0 +1,54 @@
+<div class="layout">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>User Dashboard</h1>
+      <div class="user-info">
+        <span *ngIf="currentUser" class="welcome-text">
+          Welcome, {{ currentUser.name }}!
+        </span>
+        <span *ngIf="currentUser" class="role-badge" [ngClass]="currentUser.role.toLowerCase()">
+          {{ currentUser.role }}
+        </span>
+        <button (click)="logout()" class="btn-logout">
+          <i class="icon-logout"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="dashboard-nav">
+    <div class="nav-content">
+      <a 
+        routerLink="/dashboard" 
+        routerLinkActive="active" 
+        [routerLinkActiveOptions]="{exact: true}"
+        class="nav-btn">
+        <i class="icon-profile"></i>
+        Profile
+      </a>
+      <a 
+        *ngIf="isAdmin" 
+        routerLink="/users" 
+        routerLinkActive="active"
+        class="nav-btn">
+        <i class="icon-users"></i>
+        Manage Users
+      </a>
+      <a 
+        *ngIf="isAdmin" 
+        routerLink="/audit-logs" 
+        routerLinkActive="active"
+        class="nav-btn">
+        <i class="icon-audit"></i>
+        Audit Logs
+      </a>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+    <div class="main-content">
+      <ng-content></ng-content>
+    </div>
+  </main>
+</div>

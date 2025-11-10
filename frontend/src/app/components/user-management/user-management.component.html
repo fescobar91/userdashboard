@@ -1,0 +1,198 @@
+<app-layout>
+  <div class="user-management">
+    <div class="page-header">
+      <h1>User Management</h1>
+      <p>Manage all users in the system</p>
+    </div>
+  
+  <!-- Create User Form -->
+  <div class="create-user-section">
+    <div class="section-header">
+      <h2>Create New User</h2>
+    </div>
+    
+    <form (ngSubmit)="createUser()" #createForm="ngForm" class="create-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="newName">Name:</label>
+          <input 
+            type="text" 
+            id="newName"
+            placeholder="Full name" 
+            [(ngModel)]="newUser.name" 
+            name="newName" 
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label for="newEmail">Email:</label>
+          <input 
+            type="email" 
+            id="newEmail"
+            placeholder="email@example.com" 
+            [(ngModel)]="newUser.email" 
+            name="newEmail" 
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label for="newPassword">Password:</label>
+          <input 
+            type="password" 
+            id="newPassword"
+            placeholder="Password (min 6 characters)" 
+            [(ngModel)]="newUser.password" 
+            name="newPassword" 
+            required
+            minlength="6">
+        </div>
+        
+        <div class="form-group">
+          <label for="newRole">Role:</label>
+          <select [(ngModel)]="newUser.role" name="newRole" id="newRole" required>
+            <option value="USER">USER</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+        </div>
+      </div>
+      
+      <button type="submit" [disabled]="!createForm.valid" class="btn-create">
+        <i class="icon-plus"></i>
+        Create User
+      </button>
+    </form>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list-section">
+    <div class="section-header">
+      <h2>All Users</h2>
+      <span class="user-count" *ngIf="!loading">{{ users.length }} users</span>
+    </div>
+    
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading users...</p>
+    </div>
+    
+    <div class="table-container" *ngIf="!loading && users.length > 0">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users" [class.editing]="isEditing(user.id!)">
+            <td>{{ user.id }}</td>
+            <td>
+              <span *ngIf="!isEditing(user.id!)" class="user-name">
+                {{ user.name }}
+              </span>
+              <input 
+                *ngIf="isEditing(user.id!)" 
+                [(ngModel)]="editingUser.name" 
+                type="text"
+                class="edit-input"
+                placeholder="Name">
+            </td>
+            <td>
+              <span *ngIf="!isEditing(user.id!)" class="user-email">
+                {{ user.email }}
+              </span>
+              <input 
+                *ngIf="isEditing(user.id!)" 
+                [(ngModel)]="editingUser.email" 
+                type="email"
+                class="edit-input"
+                placeholder="Email">
+            </td>
+            <td>
+              <span *ngIf="!isEditing(user.id!)" 
+                    class="role-badge" 
+                    [ngClass]="user.role.toLowerCase()">
+                {{ user.role }}
+              </span>
+              <select *ngIf="isEditing(user.id!)" 
+                      [(ngModel)]="editingUser.role"
+                      class="edit-select">
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </td>
+            <td class="actions">
+              <div class="action-buttons">
+                <!-- Edit Mode Buttons -->
+                <button 
+                  *ngIf="!isEditing(user.id!)" 
+                  (click)="startEdit(user)"
+                  class="btn-edit"
+                  title="Edit user">
+                  <i class="icon-edit"></i>
+                </button>
+                
+                <!-- Save Button -->
+                <button 
+                  *ngIf="isEditing(user.id!)" 
+                  (click)="saveEdit(user.id!)"
+                  class="btn-save"
+                  title="Save changes">
+                  <i class="icon-save"></i>
+                </button>
+                
+                <!-- Cancel Button -->
+                <button 
+                  *ngIf="isEditing(user.id!)" 
+                  (click)="cancelEdit()"
+                  class="btn-cancel"
+                  title="Cancel editing">
+                  <i class="icon-cancel"></i>
+                </button>
+                
+                <!-- Delete Button -->
+                <button 
+                  *ngIf="!isEditing(user.id!)" 
+                  (click)="deleteUser(user.id!)"
+                  class="btn-delete"
+                  title="Delete user">
+                  <i class="icon-delete"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div *ngIf="!loading && users.length === 0" class="no-users">
+      <div class="empty-state">
+        <i class="icon-users-empty"></i>
+        <h3>No users found</h3>
+        <p>Create your first user using the form above.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password field for editing (hidden by default) -->
+  <div *ngIf="editingUserId" class="password-edit-section">
+    <div class="form-group">
+      <label for="editPassword">New Password (leave empty to keep current):</label>
+      <input 
+        type="password" 
+        id="editPassword"
+        [(ngModel)]="editingUser.password" 
+        placeholder="Enter new password">
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="message" class="message" [ngClass]="messageType">
+    <i class="icon-message" [ngClass]="messageType"></i>
+    {{ message }}
+  </div>
+  </div>
+</app-layout>
